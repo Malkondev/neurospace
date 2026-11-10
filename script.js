@@ -2677,3 +2677,137 @@ function recentralizarConstelacao() {
         nfInicializar();
     }
 })();
+
+/* =========================================================
+   DESENHO E ANIMAÇÃO DO CÉREBRO EM ESTADO CRÍTICO (CANVAS)
+   ========================================================= */
+let animacaoCerebroId = null;
+
+function inicializarCanvasCerebroCritico() {
+    const canvas = document.getElementById('canvas-cerebro-critico');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let pulso = 0;
+    
+    // Configurações das partículas de ruído/estresse
+    const particulasEstresse = [];
+    for (let i = 0; i < 40; i++) {
+        particulasEstresse.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            raio: Math.random() * 2 + 1,
+            vx: (Math.random() - 0.5) * 1.5,
+            vy: (Math.random() - 0.5) * 1.5,
+            alpha: Math.random()
+        });
+    }
+
+    function desenharCerebro() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pulso += 0.04;
+        const fatorPulso = Math.sin(pulso) * 8;
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2 + 10;
+
+        // 1. Aura Neon de Estresse (Fundo Vermelho Pulsante)
+        const radGrad = ctx.createRadialGradient(
+            centerX, centerY, 40,
+            centerX, centerY, 160 + fatorPulso
+        );
+        radGrad.addColorStop(0, 'rgba(255, 71, 87, 0.35)');
+        radGrad.addColorStop(0.6, 'rgba(239, 68, 68, 0.12)');
+        radGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        
+        ctx.fillStyle = radGrad;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 180 + fatorPulso, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Partículas Flutuantes de Desgaste
+        ctx.fillStyle = '#ff6b81';
+        particulasEstresse.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.globalAlpha = 1.0;
+
+        // 3. Contorno e Estrutura Anatômica do Cérebro
+        ctx.save();
+        ctx.translate(centerX - 130, centerY - 100);
+
+        ctx.strokeStyle = '#ff4757';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#ff4757';
+        ctx.shadowBlur = 15;
+
+        // Formato Geral do Córtex (Lobo Frontal, Parietal, Occipital, Temporal e Cerebelo)
+        ctx.beginPath();
+        ctx.moveTo(80, 150);
+        ctx.bezierCurveTo(20, 140, 10, 80, 60, 40);   // Lobo Frontal
+        ctx.bezierCurveTo(100, 10, 180, 10, 210, 50);  // Parietal
+        ctx.bezierCurveTo(250, 70, 260, 130, 230, 160); // Occipital
+        ctx.bezierCurveTo(210, 190, 180, 190, 160, 170); // Cerebelo / Haste
+        ctx.bezierCurveTo(120, 200, 80, 180, 80, 150);   // Temporal
+        ctx.closePath();
+        ctx.stroke();
+
+        // Ranhuras e Circunvoluções Cerebrais (Sulcos Internos em Tom Carmim)
+        ctx.strokeStyle = 'rgba(255, 107, 129, 0.7)';
+        ctx.lineWidth = 1.8;
+        ctx.shadowBlur = 8;
+
+        // Sulco Central
+        ctx.beginPath();
+        ctx.moveTo(130, 25);
+        ctx.bezierCurveTo(120, 70, 140, 100, 110, 140);
+        ctx.stroke();
+
+        // Sulco Lateral
+        ctx.beginPath();
+        ctx.moveTo(60, 100);
+        ctx.bezierCurveTo(110, 110, 160, 90, 210, 120);
+        ctx.stroke();
+
+        // Desgaste Neural (Rachaduras / Impulsos Críticos)
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ffffff';
+
+        ctx.beginPath();
+        ctx.moveTo(90, 60); ctx.lineTo(105, 75); ctx.lineTo(98, 90);
+        ctx.moveTo(170, 70); ctx.lineTo(185, 85); ctx.lineTo(178, 100);
+        ctx.stroke();
+
+        ctx.restore();
+
+        animacaoCerebroId = requestAnimationFrame(desenharCerebro);
+    }
+
+    if (animacaoCerebroId) cancelAnimationFrame(animacaoCerebroId);
+    desenharCerebro();
+}
+
+// Hook de carregamento no carregarPagina
+const observerDiagnostico = new MutationObserver(() => {
+    if (document.getElementById('canvas-cerebro-critico')) {
+        inicializarCanvasCerebroCritico();
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const contentArea = document.getElementById('app-content');
+    if (contentArea) {
+        observerDiagnostico.observe(contentArea, { childList: true, subtree: true });
+    }
+});

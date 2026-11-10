@@ -217,3 +217,161 @@
     }
 }
 
+/* =========================================================
+   DIAGNÓSTICO CEREBRAL - MODO CÉREBRO EM ESTADO CRÍTICO
+   ========================================================= */
+.diagnostico-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+.diagnostico-header h1.titulo-critico {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff4757;
+    text-shadow: 0 0 12px rgba(255, 71, 87, 0.6);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.subtitulo-critico {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.diagnostico-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Painel de Atributos */
+.painel-atributos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-status-geral {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.badge-alerta {
+    display: inline-block;
+    padding: 3px 8px;
+    background: rgba(239, 68, 68, 0.25);
+    color: #ff6b81;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.card-status-geral h2 {
+    font-size: 18px;
+    color: var(--text-main);
+    margin: 0 0 12px 0;
+}
+
+.texto-vermelho { color: #ff4757; }
+.texto-amarelo { color: #ffa502; }
+
+.barra-progresso-bg {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-progresso-fill.critico {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b81, #ff4757);
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+    transition: width 0.5s ease;
+}
+
+.dimensao-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.dimensao-card h3 {
+    font-size: 14px;
+    color: var(--text-main);
+    margin: 0 0 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 8px;
+}
+
+.metrica-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.metrica-item:last-child { margin-bottom: 0; }
+
+/* Canvas e Aura Neon */
+.canvas-wrapper-critico {
+    position: relative;
+    background: #080d1a;
+    border: 1px solid rgba(255, 71, 87, 0.25);
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.canvas-overlay-tag {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+#canvas-cerebro-critico {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.canvas-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+.dot-status.critico {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff4757;
+    box-shadow: 0 0 8px #ff4757;
+}
+
+@media (max-width: 900px) {
+    .diagnostico-grid {
+        grid-template-columns: 1fr;
+    }
+}
