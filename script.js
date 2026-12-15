@@ -140,7 +140,10 @@ async function carregarPagina(nomeArquivo, elementoBotao) {
             requestAnimationFrame(() => filtrarBiblioteca('obras-search', 'obra-card', 'obras-empty'));
         }
         if (nomeArquivo === 'esbocos') {
-            requestAnimationFrame(() => filtrarBiblioteca('esbocos-search', 'esboco-card', 'esbocos-empty'));
+            requestAnimationFrame(() => {
+                inserirCardCoragem();
+                filtrarBiblioteca('esbocos-search', 'esboco-card', 'esbocos-empty');
+            });
         }
 
         if (nomeArquivo === 'neurofisiologia') {
@@ -2811,3 +2814,29 @@ document.addEventListener('DOMContentLoaded', () => {
         observerDiagnostico.observe(contentArea, { childList: true, subtree: true });
     }
 });
+
+// CARD: CORAGEM — ESBOÇOS
+function inserirCardCoragem() {
+    const grid = document.getElementById('esbocos-grid');
+    if (!grid || grid.querySelector('[data-card="coragem"]')) return;
+
+    const card = document.createElement('div');
+    card.className = 'card esboco-card';
+    card.dataset.name = 'coragem gênese coragem homem análise tecno filosófica';
+    card.dataset.card = 'coragem';
+
+    card.innerHTML = `
+        <div class="card-img-container">
+            <img src="assets/coragem.webp"
+                 alt="Afresco clássico representando uma figura humana">
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Coragem</h3>
+            <div class="card-meta">Estudo tecno-filosófico</div>
+            <p class="card-desc">Analise tecno filosofica da gênese da coragem do homem</p>
+        </div>
+    `;
+
+    const vazio = document.getElementById('esbocos-empty');
+    grid.insertBefore(card, vazio || null);
+}
